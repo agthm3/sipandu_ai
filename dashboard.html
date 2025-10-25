@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SIPANDU AI · Dashboard</title>
+
+  <!-- Font Poppins -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'ui-sans-serif', 'system-ui'],
+          },
+          colors: {
+            brandDark: '#263878',   // dominan sesudah putih
+            brandBlue: '#009ad7',   // secondary
+            brandPink: '#e9185e',   // accent
+          },
+          boxShadow: {
+            card: '0 24px 60px -8px rgba(38,56,120,0.15)',
+          },
+          borderRadius: {
+            xl2: '1rem',
+          },
+        },
+      },
+    }
+  </script>
+</head>
+
+<body class="bg-[#f8fafc] text-brandDark font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- TOP NAV / HEADER -->
+  <header class="bg-white border-b border-brandDark/10">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-start justify-between flex-col sm:flex-row gap-4">
+      <div class="flex flex-col">
+        <span class="text-[0.6rem] font-medium uppercase tracking-wider text-brandPink">
+          SIPANDU AI
+        </span>
+        <span class="text-base font-semibold text-brandDark leading-tight">
+          Dashboard Kinerja ASN · Pemerintah Kota Makassar
+        </span>
+        <span class="text-[0.7rem] text-brandDark/60 leading-relaxed">
+          Ringkasan kinerja berbasis evidence · Bulan Oktober 2025
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3 self-start sm:self-auto">
+        <a href="input-evidence.html" class="text-[0.7rem] font-semibold text-white bg-brandBlue hover:bg-brandDark transition-colors px-4 py-2 rounded-lg shadow-card">
+          Tampilan Input Pegawai
+        </a>
+        <div class="flex items-center gap-2 bg-white border border-brandDark/10 rounded-lg px-3 py-2 shadow-card">
+          <div class="w-8 h-8 rounded-full bg-brandDark/10 flex items-center justify-center text-[0.6rem] font-semibold text-brandDark">
+            AD
+          </div>
+          <div class="leading-tight">
+            <div class="text-[0.7rem] font-semibold text-brandDark">Andi Dharma</div>
+            <div class="text-[0.6rem] text-brandDark/60 -mt-[2px]">Kepala OPD</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE WRAPPER -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 py-8 grid lg:grid-cols-3 gap-8">
+
+    <!-- LEFT / MAIN CONTENT (takes 2 cols on desktop) -->
+    <section class="lg:col-span-2 flex flex-col gap-8">
+
+      <!-- SUMMARY CARDS -->
+      <div class="grid md:grid-cols-3 gap-4">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-xl2 border border-brandDark/10 shadow-card p-5 flex flex-col">
+          <div class="text-[0.65rem] font-medium uppercase tracking-wide text-brandPink">
+            ASN Dinilai
+          </div>
+          <div class="mt-2 text-3xl font-semibold text-brandDark leading-none">
+            128
+          </div>
+          <div class="text-[0.7rem] text-brandDark/60 mt-2 leading-relaxed">
+            Total ASN dengan evidence aktif bulan ini.
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-xl2 border border-brandDark/10 shadow-card p-5 flex flex-col">
+          <div class="text-[0.65rem] font-medium uppercase tracking-wide text-brandBlue">
+            Rata-rata Skor Evidence
+          </div>
+          <div class="mt-2 text-3xl font-semibold text-brandDark leading-none flex items-baseline gap-1">
+            <span>82</span>
+            <span class="text-sm font-semibold text-brandDark/50">/100</span>
+          </div>
+          <div class="text-[0.7rem] text-brandDark/60 mt-2 leading-relaxed">
+            Skor kualitas & relevansi evidence terhadap tugas ASN.
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-xl2 border border-brandDark/10 shadow-card p-5 flex flex-col">
+          <div class="text-[0.65rem] font-medium uppercase tracking-wide text-brandDark">
+            Kandidat Talenta Tinggi
+          </div>
+          <div class="mt-2 text-3xl font-semibold text-brandDark leading-none flex items-baseline gap-2">
+            <span>14</span>
+            <span class="text-[0.6rem] font-semibold text-white bg-brandPink rounded-full px-2 py-[2px] leading-none">
+              PRIORITAS
+            </span>
+          </div>
+          <div class="text-[0.7rem] text-brandDark/60 mt-2 leading-relaxed">
+            ASN dengan skor konsisten tinggi (&gt;85) dan aktivitas lapangan nyata.
+          </div>
+        </div>
+      </div>
+
+      <!-- LIST ASN / TALENT TABLE -->
+      <div class="bg-white rounded-xl2 border border-brandDark/10 shadow-card overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-brandDark/10">
+          <div class="flex flex-col">
+            <div class="text-[0.65rem] font-medium uppercase tracking-wide text-brandPink">
+              Peta Talenta ASN
+            </div>
+            <div class="text-base font-semibold text-brandDark leading-tight">
+              Daftar ASN dengan skor AI bulan ini
+            </div>
+          </div>
+          <div class="text-[0.65rem] text-brandDark/60 font-medium">
+            Klik salah satu untuk lihat detail →
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left min-w-[600px]">
+            <thead class="text-[0.65rem] uppercase text-brandDark/60 tracking-wide bg-brandDark/5">
+              <tr>
+                <th class="font-semibold py-3 px-5">ASN</th>
+                <th class="font-semibold py-3 px-5">Jabatan</th>
+                <th class="font-semibold py-3 px-5">Skor Evidence</th>
+                <th class="font-semibold py-3 px-5">Talent Index</th>
+                <th class="font-semibold py-3 px-5">Status Evidence</th>
+              </tr>
+            </thead>
+            <tbody class="text-[0.8rem] text-brandDark/80">
+              <!-- Row 1 -->
+              <tr class="hover:bg-brandBlue/5 cursor-pointer">
+                <td class="py-4 px-5 font-semibold text-brandDark flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-full bg-brandDark/10 flex items-center justify-center text-[0.6rem] font-semibold text-brandDark">
+                    AR
+                  </div>
+                  <div>
+                    <div class="leading-tight">Andi Rahman</div>
+                    <div class="text-[0.6rem] text-brandDark/60 -mt-[2px]">Analis Data</div>
+                  </div>
+                </td>
+                <td class="py-4 px-5 leading-tight">
+                  Analis Perencanaan
+                </td>
+                <td class="py-4 px-5">
+                  <span class="font-semibold text-brandDark">88</span>
+                  <span class="text-[0.6rem] text-brandDark/50">/100</span>
+                </td>
+                <td class="py-4 px-5">
+                  <span class="inline-flex items-center text-[0.6rem] font-semibold text-white bg-brandPink rounded-full px-2 py-[2px] leading-none">
+                    Tinggi
+                  </span>
+                </td>
+                <td class="py-4 px-5 text-[0.7rem]">
+                  Valid & Relevan
+                </td>
+              </tr>
+
+              <!-- Row 2 -->
+              <tr class="hover:bg-brandBlue/5 cursor-pointer">
+                <td class="py-4 px-5 font-semibold text-brandDark flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-full bg-brandDark/10 flex items-center justify-center text-[0.6rem] font-semibold text-brandDark">
+                    DS
+                  </div>
+                  <div>
+                    <div class="leading-tight">Dewi Sartika</div>
+                    <div class="text-[0.6rem] text-brandDark/60 -mt-[2px]">Peneliti Lapangan</div>
+                  </div>
+                </td>
+                <td class="py-4 px-5 leading-tight">
+                  Fungsional Peneliti
+                </td>
+                <td class="py-4 px-5">
+                  <span class="font-semibold text-brandDark">91</span>
+                  <span class="text-[0.6rem] text-brandDark/50">/100</span>
+                </td>
+                <td class="py-4 px-5">
+                  <span class="inline-flex items-center text-[0.6rem] font-semibold text-white bg-brandPink rounded-full px-2 py-[2px] leading-none">
+                    Sangat Tinggi
+                  </span>
+                </td>
+                <td class="py-4 px-5 text-[0.7rem]">
+                  Bukti Lapangan
+                </td>
+              </tr>
+
+              <!-- Row 3 -->
+              <tr class="hover:bg-brandBlue/5 cursor-pointer">
+                <td class="py-4 px-5 font-semibold text-brandDark flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-full bg-brandDark/10 flex items-center justify-center text-[0.6rem] font-semibold text-brandDark">
+                    MF
+                  </div>
+                  <div>
+                    <div class="leading-tight">Muh. Fajar</div>
+                    <div class="text-[0.6rem] text-brandDark/60 -mt-[2px]">Staff Administrasi</div>
+                  </div>
+                </td>
+                <td class="py-4 px-5 leading-tight">
+                  Staf Pelaksana
+                </td>
+                <td class="py-4 px-5">
+                  <span class="font-semibold text-brandDark">67</span>
+                  <span class="text-[0.6rem] text-brandDark/50">/100</span>
+                </td>
+                <td class="py-4 px-5">
+                  <span class="inline-flex items-center text-[0.6rem] font-semibold text-brandDark bg-brandDark/10 rounded-full px-2 py-[2px] leading-none">
+                    Perlu Pembinaan
+                  </span>
+                </td>
+                <td class="py-4 px-5 text-[0.7rem]">
+                  Kurang Spesifik
+                </td>
+              </tr>
+
+              <!-- Row 4 -->
+              <tr class="hover:bg-brandBlue/5 cursor-pointer">
+                <td class="py-4 px-5 font-semibold text-brandDark flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-full bg-brandDark/10 flex items-center justify-center text-[0.6rem] font-semibold text-brandDark">
+                    RA
+                  </div>
+                  <div>
+                    <div class="leading-tight">Rizky Ananda</div>
+                    <div class="text-[0.6rem] text-brandDark/60 -mt-[2px]">Fungsional Perencana</div>
+                  </div>
+                </td>
+                <td class="py-4 px-5 leading-tight">
+                  Perencana Madya
+                </td>
+                <td class="py-4 px-5">
+                  <span class="font-semibold text-brandDark">84</span>
+                  <span class="text-[0.6rem] text-brandDark/50">/100</span>
+                </td>
+                <td class="py-4 px-5">
+                  <span class="inline-flex items-center text-[0.6rem] font-semibold text-white bg-brandBlue rounded-full px-2 py-[2px] leading-none">
+                    Potensial
+                  </span>
+                </td>
+                <td class="py-4 px-5 text-[0.7rem]">
+                  Konsisten
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT / DETAIL PANE -->
+    <aside class="flex flex-col gap-8">
+
+      <!-- DETAIL ASN TERPILIH -->
+      <div class="bg-white rounded-xl2 border border-brandDark/10 shadow-card p-5">
+        <div class="flex items-start justify-between">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-brandDark/10 flex items-center justify-center text-[0.7rem] font-semibold text-brandDark">
+              DS
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-brandDark leading-tight">
+                Dewi Sartika
+              </div>
+              <div class="text-[0.65rem] text-brandDark/60 leading-tight -mt-[2px]">
+                Fungsional Peneliti
+              </div>
+              <div class="mt-2 text-[0.6rem] inline-flex items-center font-semibold text-white bg-brandPink rounded-full px-2 py-[2px] leading-none">
+                Talent Index: Sangat Tinggi
+              </div>
+            </div>
+          </div>
+          <button class="text-[0.65rem] font-semibold text-white bg-brandDark hover:bg-brandBlue transition-colors px-3 py-2 rounded-lg shadow-card">
+            Lihat Profil
+          </button>
+        </div>
+
+        <div class="mt-5 grid grid-cols-3 gap-4 text-center">
+          <div class="bg-brandDark/5 rounded-lg p-3">
+            <div class="text-xl font-semibold text-brandDark leading-none">91</div>
+            <div class="text-[0.6rem] text-brandDark/60 leading-tight mt-1">
+              Skor Evidence
+            </div>
+          </div>
+          <div class="bg-brandDark/5 rounded-lg p-3">
+            <div class="text-xl font-semibold text-brandDark leading-none">14</div>
+            <div class="text-[0.6rem] text-brandDark/60 leading-tight mt-1">
+              Kegiatan Lapangan
+            </div>
+          </div>
+          <div class="bg-brandDark/5 rounded-lg p-3">
+            <div class="text-xl font-semibold text-brandDark leading-none">OK</div>
+            <div class="text-[0.6rem] text-brandDark/60 leading-tight mt-1">
+              Validitas Dokumen
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <div class="text-[0.7rem] font-semibold uppercase tracking-wide text-brandBlue">
+            Rekomendasi AI
+          </div>
+          <p class="text-[0.8rem] text-brandDark/80 leading-relaxed mt-2">
+            ASN ini menunjukkan kinerja substantif di lapangan dan konsistensi
+            pelaporan. Direkomendasikan untuk: insentif TPP kategori tertinggi,
+            peran pembina tim lapangan, dan prioritas pengembangan karier.
+          </p>
+        </div>
+      </div>
+
+      <!-- STATUS EVIDENCE -->
+      <div class="bg-white rounded-xl2 border border-brandDark/10 shadow-card p-5 flex flex-col gap-4">
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="text-[0.65rem] font-medium uppercase tracking-wide text-brandPink">
+              Kualitas Evidence
+            </div>
+            <div class="text-base font-semibold text-brandDark leading-tight">
+              Status Pemeriksaan Dokumen
+            </div>
+          </div>
+          <div class="text-[0.65rem] text-brandDark/60 font-medium">
+            Oktober 2025
+          </div>
+        </div>
+
+        <div class="space-y-3 text-[0.8rem] text-brandDark/80">
+          <div class="flex items-start justify-between bg-brandDark/5 rounded-lg p-3">
+            <div class="flex-1 pr-4">
+              <div class="font-semibold text-brandDark leading-tight">
+                Evidence Lapangan (Foto Kegiatan)
+              </div>
+              <div class="text-[0.7rem] text-brandDark/60 leading-snug mt-1">
+                Ada lokasi, timestamp, dan konteks kegiatan.
+              </div>
+            </div>
+            <div class="text-[0.6rem] font-semibold text-white bg-brandBlue rounded-full px-2 py-[2px] leading-none self-start">
+              Valid
+            </div>
+          </div>
+
+          <div class="flex items-start justify-between bg-brandDark/5 rounded-lg p-3">
+            <div class="flex-1 pr-4">
+              <div class="font-semibold text-brandDark leading-tight">
+                Surat Tugas
+              </div>
+              <div class="text-[0.7rem] text-brandDark/60 leading-snug mt-1">
+                Sesuai jabatan. Terkait output kegiatan.
+              </div>
+            </div>
+            <div class="text-[0.6rem] font-semibold text-white bg-brandBlue rounded-full px-2 py-[2px] leading-none self-start">
+              Valid
+            </div>
+          </div>
+
+          <div class="flex items-start justify-between bg-brandDark/5 rounded-lg p-3">
+            <div class="flex-1 pr-4">
+              <div class="font-semibold text-brandDark leading-tight">
+                Laporan Rapat Umum
+              </div>
+              <div class="text-[0.7rem] text-brandDark/60 leading-snug mt-1">
+                Minim detail aktivitas pribadi. Perlu klarifikasi.
+              </div>
+            </div>
+            <div class="text-[0.6rem] font-semibold text-white bg-brandPink rounded-full px-2 py-[2px] leading-none self-start">
+              Review
+            </div>
+          </div>
+        </div>
+
+        <div class="text-[0.7rem] text-brandDark/60 leading-relaxed">
+          Catatan: status “Review” menandakan evidence administratif yang tidak
+          menunjukkan hasil kerja nyata. Perlu pembinaan, bukan hukuman.
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-brandDark/10 bg-white">
+    <div class="max-w-7xl mx-auto px-4 py-6 text-[0.7rem] text-brandDark/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+      <div>
+        SIPANDU AI · Pemerintah Kota Makassar
+      </div>
+      <div>
+        “Kinerja ASN dinilai dari bukti nyata, bukan sekadar unggahan.”
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

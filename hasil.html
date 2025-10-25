@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SIPANDU AI · Hasil Analisis Evidence</title>
+
+  <!-- Font Poppins -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'ui-sans-serif', 'system-ui'],
+          },
+          colors: {
+            brandDark: '#263878',
+            brandBlue: '#009ad7',
+            brandPink: '#e9185e',
+          },
+          boxShadow: {
+            card: '0 24px 60px -8px rgba(38,56,120,0.15)',
+          },
+          borderRadius: {
+            xl2: '1rem',
+          },
+        },
+      },
+    }
+  </script>
+</head>
+
+<body class="bg-[#f8fafc] text-brandDark font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="bg-white border-b border-brandDark/10">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+      <div class="flex flex-col">
+        <span class="text-[0.6rem] font-medium uppercase tracking-wider text-brandPink">
+          SIPANDU AI
+        </span>
+        <span class="text-base font-semibold text-brandDark leading-tight">
+          Hasil Analisis Evidence ASN
+        </span>
+        <span class="text-[0.7rem] text-brandDark/60 leading-relaxed">
+          Ringkasan otomatis berdasarkan bukti kerja yang Anda kirim.
+        </span>
+      </div>
+
+      <div class="text-[0.65rem] flex flex-col text-brandDark/60 leading-snug">
+        <span class="font-semibold text-brandDark">Mode:</span>
+        <span>Review Otomatis AI</span>
+        <span class="text-brandBlue font-semibold">Belum Disahkan Atasan</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 py-8 flex flex-col gap-8">
+
+    <!-- SECTION: IDENTITAS ASN & STATUS -->
+    <section class="bg-white rounded-xl2 border border-brandDark/10 shadow-card p-6">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-full bg-brandDark/10 flex items-center justify-center text-[0.7rem] font-semibold text-brandDark">
+            DS
+          </div>
+          <div>
+            <div class="text-sm font-semibold text-brandDark leading-tight">
+              Dewi Sartika
+            </div>
+            <div class="text-[0.7rem] text-brandDark/60 leading-tight -mt-[2px]">
+              Fungsional Peneliti · NIP 1978xxxxxxxxxx
+            </div>
+
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center text-[0.6rem] font-semibold text-white bg-brandPink rounded-full px-2 py-[3px] leading-none">
+                Talent Index: Tinggi
+              </span>
+              <span class="inline-flex items-center text-[0.6rem] font-semibold text-white bg-brandBlue rounded-full px-2 py-[3px] leading-none">
+                Rekomendasi TPP Tinggi
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-right">
+          <div class="text-[0.65rem] font-semibold text-brandDark uppercase tracking-wide">
+            Status Evidence
+          </div>
+          <div class="text-[0.8rem] font-semibold text-brandDark leading-tight">
+            Valid & Relevan
+          </div>
+          <div class="text-[0.65rem] text-brandDark/60 leading-tight">
+            Bukti lapangan terkonfirmasi
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: SKOR INTI -->
+    <section class="grid sm:grid-cols-3 gap-4">
+      <!-- SKOR EVIDENCE -->
+      <div class="bg-white rounded-xl2 border border-brandDark/10 shadow-card p-5 text-center">
+        <div class="text-[0.65rem] font-medium uppercase tracking-wide text-brandPink">
+          Skor Evidence
+        </div>
+        <div class="text-4xl font-semibold text-brandDark leading-none mt-2">
+          91
+        </div>
+        <div class="text-[0.7rem] text-brandDark/60 leading-tight mt-2">
+          dari 100
+        </div>
+      </div>
+
+      <!-- KUALITAS DOKUMEN -->
+      <div class="bg-white rounded-xl2 border border-brandDark/10 shadow-card p-5 text-center">
+        <div class="text-[0.65rem] font-medium uppercase tracking-wide text-brandBlue">
+          Kualitas Dokumen
+        </div>
+        <div class="mt-2 inline-flex items-center justify-center gap-2">
+          <div class="text-xl font-semibold text-brandDark leading-none">
+            Sangat Baik
+          </div>
+        </div>
+        <div class="text-[0.7rem] text-brandDark/60 leading-tight mt-2">
+          Ada bukti lapangan, hasil kerja jelas
+        </div>
+      </div>
+
+      <!-- REKOMENDASI SISTEM -->
+      <div class="bg-white rounded-xl2 border border-brandDark/10 shadow-card p-5 text-center">
+        <div class="text-[0.65rem] font-medium uppercase tracking-wide text-brandDark">
+          Rekomendasi Sistem
+        </div>
+        <div class="text-xl font-semibold text-brandDark leading-none mt-2">
+          Layak TPP Tertinggi
+        </div>
+        <div class="text-[0.7rem] text-brandDark/60 leading-tight mt-2">
+          Konsisten & berdampak
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: KENAPA NILAINYA BEGITU -->
+    <section class="bg-white rounded-xl2 border border-brandDark/10 shadow-card p-6">
+      <div class="text-[0.7rem] font-semibold uppercase tracking-wide text-brandBlue">
+        Ringkasan Analisis AI
+      </div>
+
+      <p class="text-[0.8rem] text-brandDark/80 leading-relaxed mt-3">
+        Dokumen yang Anda unggah menunjukkan aktivitas lapangan langsung, bukan
+        hanya administrasi. Ada foto kegiatan dengan lokasi dan tanggal yang jelas,
+        ada surat tugas yang sesuai jabatan, dan ada hasil tindak lanjut yang spesifik.
+        Ini menandakan pekerjaan nyata yang relevan dengan uraian tugas Anda.
+      </p>
+
+      <div class="mt-6 grid sm:grid-cols-2 gap-4 text-[0.8rem] text-brandDark/80">
+        <div class="rounded-lg border border-brandDark/10 p-4 bg-brandDark/5">
+          <div class="text-[0.7rem] font-semibold text-brandPink uppercase tracking-wide">
+            Kekuatan Evidence Anda
+          </div>
+          <ul class="mt-2 space-y-2 leading-relaxed">
+            <li class="flex gap-2">
+              <span class="text-brandPink font-bold text-[0.7rem]">•</span>
+              Bukti lapangan ada konteks (apa yang dilakukan, untuk siapa, hasilnya).
+            </li>
+            <li class="flex gap-2">
+              <span class="text-brandPink font-bold text-[0.7rem]">•</span>
+              Dokumen relevan langsung dengan fungsi jabatan Anda.
+            </li>
+            <li class="flex gap-2">
+              <span class="text-brandPink font-bold text-[0.7rem]">•</span>
+              Ada output, bukan hanya aktivitas rapat umum.
+            </li>
+          </ul>
+        </div>
+
+        <div class="rounded-lg border border-brandDark/10 p-4">
+          <div class="text-[0.7rem] font-semibold text-brandDark uppercase tracking-wide">
+            Perbaikan yang Disarankan
+          </div>
+          <ul class="mt-2 space-y-2 leading-relaxed">
+            <li class="flex gap-2">
+              <span class="text-brandDark font-bold text-[0.7rem]">•</span>
+              Tambahkan ringkasan hasil (misal: rekomendasi teknis, tindak lanjut).
+            </li>
+            <li class="flex gap-2">
+              <span class="text-brandDark font-bold text-[0.7rem]">•</span>
+              Lampirkan bukti final, bukan hanya proses.
+            </li>
+            <li class="flex gap-2">
+              <span class="text-brandDark font-bold text-[0.7rem]">•</span>
+              Beri judul file yang jelas: tanggal_kegiatan_output.pdf
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: AKSI LANJUTAN -->
+    <section class="bg-white rounded-xl2 border border-brandDark/10 shadow-card p-6">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
+        <div class="flex-1">
+          <div class="text-[0.7rem] font-medium uppercase tracking-wide text-brandPink">
+            Tindak Lanjut
+          </div>
+          <h2 class="text-lg font-semibold text-brandDark leading-snug mt-1">
+            Apa langkah berikutnya?
+          </h2>
+          <p class="text-[0.8rem] text-brandDark/70 leading-relaxed mt-3">
+            Anda dapat menyimpan hasil analisis ini sebagai bukti bahwa pekerjaan
+            Anda valid dan berdampak. Anda juga dapat mengirimkannya kepada atasan
+            sebagai bahan penilaian TPP dan pembinaan karier.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3 w-full sm:w-auto">
+        <button class="download-btn w-full text-[0.8rem] font-semibold text-white bg-brandBlue hover:bg-brandDark transition-colors px-4 py-3 rounded-lg shadow-card">
+        Unduh Ringkasan (.PDF)
+        </button>
+
+          <button class="w-full text-[0.8rem] font-semibold text-brandDark bg-white border border-brandDark/20 hover:border-brandPink hover:text-brandPink transition-colors px-4 py-3 rounded-lg shadow-card">
+            Kirim ke Atasan
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-6 text-[0.7rem] text-brandDark/50 leading-relaxed">
+        Catatan: Status “Layak TPP Tertinggi” adalah rekomendasi otomatis SIPANDU AI.
+        Keputusan akhir tetap berada pada pejabat penilai kinerja di OPD / BKPSDM.
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-brandDark/10 bg-white">
+    <div class="max-w-3xl mx-auto px-4 py-6 text-[0.7rem] text-brandDark/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+      <div>SIPANDU AI · Pemerintah Kota Makassar</div>
+      <div>"Kerja nyata Anda sekarang punya bukti yang diakui sistem."</div>
+    </div>
+  </footer>
+<!-- POPUP / MODAL DOWNLOAD -->
+<div id="downloadModal" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 hidden">
+  <div class="bg-white rounded-xl2 shadow-card max-w-sm w-full p-6 text-center animate-fadeIn">
+    <div class="flex flex-col items-center justify-center">
+      <!-- ICON ANIMASI LOADING -->
+      <svg class="animate-spin h-10 w-10 text-brandBlue mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor"
+          d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+      </svg>
+
+      <h2 class="text-base font-semibold text-brandDark mb-1">
+        Menyiapkan Laporan Anda...
+      </h2>
+      <p class="text-[0.8rem] text-brandDark/60 leading-relaxed">
+        Sistem sedang mengonversi hasil analisis AI ke format PDF.
+        Mohon tunggu beberapa detik.
+      </p>
+
+      <div class="mt-5 w-full bg-brandDark/10 rounded-full h-2 overflow-hidden">
+        <div class="bg-brandBlue h-full w-1/4 rounded-full animate-progress"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes progress {
+  0% { width: 10%; }
+  50% { width: 60%; }
+  100% { width: 100%; }
+}
+.animate-progress {
+  animation: progress 3s ease-in-out forwards;
+}
+</style>
+
+<script>
+const btnDownload = document.querySelector('.download-btn');
+const modal = document.getElementById('downloadModal');
+
+btnDownload.addEventListener('click', () => {
+  modal.classList.remove('hidden');
+  setTimeout(() => {
+    modal.innerHTML = `
+      <div class="bg-white rounded-xl2 shadow-card max-w-sm w-full p-6 text-center animate-fadeIn">
+        <div class="flex flex-col items-center justify-center">
+          <svg class="h-10 w-10 text-brandBlue mb-4" xmlns="http://www.w3.org/2000/svg" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 4v12m0 0l-3-3m3 3l3-3m-9 6h12" />
+          </svg>
+          <h2 class="text-base font-semibold text-brandDark mb-1">
+            Laporan Siap Diunduh!
+          </h2>
+          <p class="text-[0.8rem] text-brandDark/60 leading-relaxed mb-5">
+            Berkas hasil analisis Anda telah selesai diproses.
+          </p>
+          <a href="#" download="Laporan_SIPANDU_AI.pdf"
+            class="inline-flex items-center justify-center text-[0.8rem] font-semibold text-white bg-brandBlue hover:bg-brandDark transition-colors px-4 py-2 rounded-lg shadow-card">
+            Unduh Sekarang
+          </a>
+        </div>
+      </div>`;
+  }, 3000);
+});
+</script>
+
+</body>
+</html>
