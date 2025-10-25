@@ -22,9 +22,9 @@
             sans: ['Poppins', 'ui-sans-serif', 'system-ui'],
           },
           colors: {
-            brandDark: '#263878',   // warna dominan sesudah putih
-            brandBlue: '#009ad7',   // secondary
-            brandPink: '#e9185e',   // accent / decoration
+            brandDark: '#263878',
+            brandBlue: '#009ad7',
+            brandPink: '#e9185e',
           },
           boxShadow: {
             card: '0 24px 60px -8px rgba(38,56,120,0.15)',
@@ -36,11 +36,45 @@
       },
     }
   </script>
+
+  <style>
+    @keyframes pulseRing {
+      0% {
+        box-shadow: 0 0 0 0 rgba(0,154,215,0.4);
+      }
+      70% {
+        box-shadow: 0 0 0 24px rgba(0,154,215,0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(0,154,215,0);
+      }
+    }
+    .scan-ring {
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes slidebar {
+      0%   { left: -30%; }
+      50%  { left: 60%; }
+      100% { left: -30%; }
+    }
+    .scan-bar {
+      animation: slidebar 2.2s linear infinite;
+    }
+
+    @keyframes fadeInUp {
+      0%   { opacity: 0; transform: translateY(8px) scale(.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-card {
+      animation: fadeInUp .28s ease both;
+    }
+  </style>
 </head>
 
 <body class="bg-[#f8fafc] text-brandDark font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- HEADER KECIL -->
+  <!-- HEADER -->
   <header class="bg-white border-b border-brandDark/10">
     <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
       <div class="flex flex-col">
@@ -63,10 +97,10 @@
     </div>
   </header>
 
-  <!-- CONTENT WRAPPER -->
+  <!-- CONTENT -->
   <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-8 grid lg:grid-cols-2 gap-8">
 
-    <!-- FORM INPUT -->
+    <!-- FORM -->
     <section class="flex flex-col gap-6">
       <div class="bg-white rounded-xl2 border border-brandDark/10 shadow-card p-6">
         <div class="text-[0.7rem] font-medium uppercase tracking-wide text-brandPink">
@@ -76,8 +110,7 @@
           Data ASN
         </h1>
         <p class="text-[0.8rem] text-brandDark/70 leading-relaxed mt-2">
-          Isi identitas Anda agar sistem dapat menghubungkan evidence ini
-          dengan profil kinerja Anda.
+          Isi identitas Anda agar sistem bisa menghubungkan evidence dengan profil kinerja Anda.
         </p>
 
         <form class="mt-6 grid gap-4 text-[0.8rem]">
@@ -124,11 +157,11 @@
           Tautan Evidence
         </h2>
         <p class="text-[0.8rem] text-brandDark/70 leading-relaxed mt-2">
-          Tempelkan tautan Google Drive yang sama dengan yang Anda pakai di SKP
-          PRO (laporan kegiatan, foto lapangan, surat tugas, dsb).
+          Tempelkan tautan Google Drive yang sama dengan yang Anda pakai di SKP PRO
+          (laporan kegiatan, foto lapangan, surat tugas, dsb).
         </p>
 
-        <form class="mt-6 grid gap-4 text-[0.8rem]">
+        <form class="mt-6 grid gap-4 text-[0.8rem]" id="evidenceForm">
           <div class="grid gap-2">
             <label class="font-semibold text-brandDark text-[0.75rem]">
               Link Evidence
@@ -138,10 +171,10 @@
               type="url"
               placeholder="https://drive.google.com/..."
               class="w-full rounded-lg border border-brandDark/20 bg-white px-3 py-2.5 text-brandDark text-[0.8rem] focus:outline-none focus:ring-2 focus:ring-brandBlue/40 focus:border-brandBlue/60"
+              required
             />
             <p class="text-[0.7rem] text-brandDark/50 leading-relaxed">
-              Pastikan akses link tidak dikunci, agar sistem bisa membaca
-              isi dokumen Anda.
+              Pastikan akses link tidak dikunci agar sistem dapat membaca isinya.
             </p>
           </div>
 
@@ -151,117 +184,55 @@
             </label>
             <textarea
               rows="3"
-              placeholder="Contoh: Koordinasi lapangan terkait survei lokasi pembangunan IPAL di Kecamatan X pada tanggal 12 Oktober 2025."
+              placeholder="Contoh: Koordinasi survei lapangan terkait sanitasi lingkungan RW 04, 12 Okt 2025. Output: peta titik rawan."
               class="w-full rounded-lg border border-brandDark/20 bg-white px-3 py-2.5 text-brandDark text-[0.8rem] focus:outline-none focus:ring-2 focus:ring-brandBlue/40 focus:border-brandBlue/60 resize-none"
             ></textarea>
             <p class="text-[0.7rem] text-brandDark/50 leading-relaxed">
-              Ini membantu AI memahami relevansi evidence dengan tugas Anda.
+              Ini membantu AI memahami konteks pekerjaan Anda.
             </p>
           </div>
 
-          <a href="hasil.html"
-            class="inline-flex items-center justify-center w-full text-[0.8rem] font-semibold text-white bg-brandDark hover:bg-brandBlue transition-colors px-4 py-3 rounded-lg shadow-card"
+          <button
+            type="submit"
+            class="submit-btn inline-flex items-center justify-center w-full text-[0.8rem] font-semibold text-white bg-brandDark hover:bg-brandBlue transition-colors px-4 py-3 rounded-lg shadow-card"
           >
             Kirim & Analisis Evidence
-        </a>
+          </button>
         </form>
       </div>
 
       <div class="text-[0.7rem] text-brandDark/50 leading-relaxed">
-        Catatan: SIPANDU AI tidak mengubah SKP PRO. Sistem ini hanya membantu
-        Anda membuktikan bahwa pekerjaan Anda nyata, relevan, dan layak
-        dihargai secara adil.
+        Catatan: SIPANDU AI tidak menggantikan SKP PRO. Sistem ini membantu Anda
+        menunjukkan bahwa pekerjaan Anda nyata, relevan, dan pantas dihargai.
       </div>
     </section>
 
-    <!-- HASIL ANALISIS AI -->
+    <!-- PANEL INFO SAMPING -->
     <aside class="flex flex-col gap-6">
-
-      <div class="bg-white rounded-xl2 border border-brandDark/10 shadow-card p-6">
-        <div class="text-[0.7rem] font-medium uppercase tracking-wide text-brandPink">
-          Hasil Analisis AI (Contoh)
-        </div>
-
-        <div class="flex items-start justify-between mt-2">
-          <div>
-            <div class="text-base font-semibold text-brandDark leading-snug">
-              Dewi Sartika
-            </div>
-            <div class="text-[0.7rem] text-brandDark/60 leading-tight -mt-[2px]">
-              Fungsional Peneliti
-            </div>
-          </div>
-          <div class="text-right">
-            <div class="text-[0.65rem] font-semibold text-white bg-brandPink rounded-full px-2 py-[2px] leading-none inline-block">
-              Talent Index: Tinggi
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-6 grid grid-cols-2 gap-4 text-center">
-          <div class="bg-brandDark/5 rounded-lg p-4">
-            <div class="text-2xl font-semibold text-brandDark leading-none">
-              91
-            </div>
-            <div class="text-[0.7rem] text-brandDark/60 leading-tight mt-1">
-              Skor Evidence
-            </div>
-          </div>
-
-          <div class="bg-brandDark/5 rounded-lg p-4">
-            <div class="text-2xl font-semibold text-brandDark leading-none">
-              Layak
-            </div>
-            <div class="text-[0.7rem] text-brandDark/60 leading-tight mt-1">
-              Rekomendasi TPP
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-6">
-          <div class="text-[0.7rem] font-semibold uppercase tracking-wide text-brandBlue">
-            Kenapa nilai Anda 91?
-          </div>
-          <ul class="mt-2 text-[0.8rem] text-brandDark/80 leading-relaxed space-y-2">
-            <li class="flex gap-2">
-              <span class="text-brandPink font-bold text-[0.7rem]">•</span>
-              Laporan berisi hasil lapangan langsung, bukan hanya undangan rapat.
-            </li>
-            <li class="flex gap-2">
-              <span class="text-brandPink font-bold text-[0.7rem]">•</span>
-              Ada bukti foto kegiatan dengan lokasi dan tanggal jelas.
-            </li>
-            <li class="flex gap-2">
-              <span class="text-brandPink font-bold text-[0.7rem]">•</span>
-              Aktivitas sesuai uraian tugas fungsional Anda.
-            </li>
-          </ul>
-        </div>
-
-        <div class="mt-6 border border-dashed border-brandPink/40 rounded-lg p-4">
-          <div class="text-[0.7rem] font-semibold uppercase tracking-wide text-brandPink">
-            Catatan untuk Perbaikan
-          </div>
-          <p class="text-[0.8rem] text-brandDark/70 leading-relaxed mt-1">
-            Tambahkan dokumentasi output (bukan hanya proses). Misalnya:
-            notulen final, hasil survei, atau ringkasan rekomendasi teknis.
-          </p>
-        </div>
-      </div>
-
       <div class="bg-white rounded-xl2 border border-brandDark/10 shadow-card p-6 text-[0.8rem] text-brandDark/70 leading-relaxed">
         <div class="text-[0.7rem] font-medium uppercase tracking-wide text-brandDark">
-          Kenapa ini penting untuk Anda?
+          Kenapa ini penting?
         </div>
         <p class="mt-2">
-          Nilai ini menjadi dasar pembinaan, promosi, dan TPP berjenjang.
-          Artinya, bukan hanya “saya sudah unggah”, tapi “pekerjaan saya benar-benar diakui”.
+          Hasil analisis AI akan menjadi dasar objektif untuk penilaian kinerja,
+          pembinaan, bahkan rekomendasi TPP berjenjang. Bukan hanya “saya sudah unggah”,
+          tapi “pekerjaan saya punya dampak”.
         </p>
         <p class="mt-4 text-brandPink font-semibold">
-          Anda sekarang punya bukti digital bahwa Anda bekerja sungguh-sungguh.
+          Ini bukti digital bahwa kerja Anda diakui.
         </p>
       </div>
 
+      <div class="bg-white rounded-xl2 border border-brandDark/10 shadow-card p-6 text-[0.75rem] leading-relaxed text-brandDark/60">
+        <div class="text-[0.7rem] font-medium uppercase tracking-wide text-brandPink">
+          Privasi & Akses
+        </div>
+        <p class="mt-2">
+          Link yang Anda kirim hanya dianalisis untuk menilai substansi evidence
+          (bukan untuk memodifikasi dokumen Anda). Keputusan akhir tetap ada pada
+          pejabat penilai kinerja.
+        </p>
+      </div>
     </aside>
   </main>
 
@@ -269,9 +240,72 @@
   <footer class="border-t border-brandDark/10 bg-white">
     <div class="max-w-4xl mx-auto px-4 py-6 text-[0.7rem] text-brandDark/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
       <div>SIPANDU AI · Pemerintah Kota Makassar</div>
-      <div>"Kerja asli Anda punya nilai. Tunjukkan buktinya."</div>
+      <div>"Kerja nyata Anda sekarang terasa dan tercatat."</div>
     </div>
   </footer>
 
+  <!-- ===================================================== -->
+  <!-- OVERLAY ANALISIS AI (MUNCUL SETELAH KIRIM) -->
+  <!-- ===================================================== -->
+  <div
+    id="analyzingModal"
+    class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/40 backdrop-blur-[2px]"
+  >
+    <div class="bg-white rounded-xl2 shadow-card max-w-sm w-full p-6 animate-card border border-brandDark/10">
+      <div class="flex flex-col items-center text-center">
+        <!-- ICON BULAT DENGAN RING PULSE -->
+        <div class="relative mb-4">
+          <div class="w-14 h-14 rounded-full bg-brandBlue/10 flex items-center justify-center text-brandBlue font-semibold text-[0.7rem] scan-ring">
+            AI
+          </div>
+          <!-- garis scan bergerak -->
+          <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] overflow-hidden pointer-events-none">
+            <div class="absolute top-0 h-[2px] bg-brandPink scan-bar w-1/3 rounded-full shadow-card"></div>
+          </div>
+        </div>
+
+        <h2 class="text-base font-semibold text-brandDark">
+          SIPANDU AI Sedang Menganalisis
+        </h2>
+        <p class="text-[0.8rem] text-brandDark/60 leading-relaxed mt-2 max-w-[260px]">
+          Sistem membaca isi evidence Anda, memeriksa relevansi tugas,
+          dan menyiapkan skor kinerja berbasis bukti nyata.
+        </p>
+
+        <!-- PROGRESS LOOK -->
+        <div class="w-full bg-brandDark/10 rounded-full h-2 overflow-hidden mt-6">
+          <div class="h-full w-1/3 bg-brandBlue rounded-full scan-bar"></div>
+        </div>
+
+        <div class="text-[0.65rem] text-brandDark/50 leading-relaxed mt-4">
+          Mohon jangan tutup halaman ini.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    const form = document.getElementById('evidenceForm');
+    const modal = document.getElementById('analyzingModal');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // tampilkan overlay animasi analisis AI
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      // di sini nanti kamu bisa lakukan:
+      // - kirim data via fetch()/axios ke route Laravel
+      // - setelah backend selesai analisis, redirect ke halaman hasil
+      //
+      // untuk demo front-end: simulasi "proses analisis" 3 detik lalu redirect
+      setTimeout(() => {
+        // ganti URL sesuai rute hasil kamu, misalnya /hasil-analisis
+        window.location.href = "hasil.html";
+      }, 5000);
+    });
+  </script>
 </body>
 </html>
